@@ -29,8 +29,8 @@ export const FAQ: QA[] = [
   {
     qHe: "האם חובות למס הכנסה וביטוח לאומי נכללים?",
     qEn: "Are debts to the Tax Authority and National Insurance included?",
-    aHe: "ככלל, גם חובות לרשויות המדינה נכללים בהליך. נבחן את תיק החובות המלא שלכם ונסביר מה כלול ומה לא, כולל החובות שההפטר אינו חל עליהם (סעיף 175).",
-    aEn: "As a rule, debts to state authorities are also included in the process. We review your full debt file and explain what is and isn't covered, including debts the discharge does not apply to (section 175).",
+    aHe: "נבחן את תיק החובות המלא שלכם, כולל חובות לרשויות המדינה, ונסביר מה כלול בהליך ומה לא, כולל החובות שההפטר אינו חל עליהם (סעיף 175).",
+    aEn: "We review your full debt file, including debts to state authorities, and explain what the process covers and what it doesn't, including debts the discharge does not apply to (section 175).",
   },
   {
     qHe: "האם אפשר לצאת לחו״ל?",

@@ -23,14 +23,14 @@ const STEPS: Step[] = [
     num: "02",
     titleHe: "עצירת הליכים",
     titleEn: "Halting Proceedings",
-    descHe: "ביטול עיקולים וקבלת הגנה משפטית מיידית.",
+    descHe: "בקשה להקפאת הליכים ולביטול עיקולים.",
     descEn: "Cancelling foreclosures and securing immediate legal protection.",
   },
   {
     num: "03",
     titleHe: "תוכנית שיקום",
     titleEn: "Rehabilitation Plan",
-    descHe: "קביעת צו תשלומים נוח המותאם ליכולת הכלכלית.",
+    descHe: "קביעת צו תשלומים לפי היכולת הכלכלית.",
     descEn: "Setting a comfortable payment order matched to your means.",
   },
   {
@@ -57,7 +57,7 @@ export default function Process() {
 
       <Reveal delay={0.05} amount={0.5}>
         <h2 className="mx-auto mt-6 font-serif text-4xl font-bold leading-tight text-ink [text-shadow:0_2px_30px_rgba(0,0,0,0.85)] sm:text-5xl lg:text-6xl">
-          {t("המסלול הבטוח ", "The safe path ")}
+          {t("שלבי ההליך ", "The process ")}
           <span className="text-gradient-gold">{t("אל החופש", "to freedom")}</span>
         </h2>
       </Reveal>

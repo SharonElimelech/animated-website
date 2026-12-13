@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Lock } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { whatsappLink } from "@/lib/site";
@@ -56,20 +55,18 @@ export default function Faq() {
                   </span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      <p className="px-6 pb-6 text-start text-sm font-normal leading-relaxed text-muted">
-                        {t(item.aHe, item.aEn)}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Answer stays in the DOM (indexable, matches FAQPage JSON-LD); closed = collapsed via grid rows. */}
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 pb-6 text-start text-sm font-normal leading-relaxed text-muted">
+                      {t(item.aHe, item.aEn)}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}

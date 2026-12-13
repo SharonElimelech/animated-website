@@ -110,8 +110,8 @@ export default function MasterHero() {
             className="text-shadow-lux mt-7 max-w-xl border-s-2 border-gold/70 ps-4 text-base font-normal leading-relaxed text-ink/90 sm:text-lg"
           >
             {t(
-              "ליווי משפטי מנוסה בהסדרי חובות, חדלות פירעון ושיקום כלכלי — בדיסקרטיות מלאה ובגישה אנושית, עד לפתיחת דף חדש.",
-              "Experienced legal guidance in debt settlements, insolvency and economic recovery — with full discretion and a human touch, all the way to a fresh start.",
+              "ליווי משפטי אישי בהסדרי חובות, חדלות פירעון ושיקום כלכלי — בדיסקרטיות מלאה ובגישה אנושית, עד לפתיחת דף חדש.",
+              "Personal legal guidance in debt settlements, insolvency and economic recovery — with full discretion and a human touch, all the way to a fresh start.",
             )}
           </motion.p>
 
@@ -121,8 +121,8 @@ export default function MasterHero() {
             className="text-shadow-lux mt-5 max-w-xl text-sm font-normal leading-relaxed text-ink/90 sm:text-base"
           >
             {t(
-              "כל תיק מתחיל בהקשבה. אנחנו לוקחים על עצמנו את הלחץ מול הנושים, בונים אסטרטגיה אישית וברורה, ומלווים אתכם צעד אחר צעד — עד למחיקת החובות וחזרה לשגרה רגועה ובטוחה.",
-              "Every case starts with listening. We take the pressure off you, deal with the creditors, build a clear personal strategy and walk you through every step — until your debts are erased and calm is restored.",
+              "כל תיק מתחיל בהקשבה. אנחנו לוקחים על עצמנו את הלחץ מול הנושים, בונים אסטרטגיה אישית וברורה, ומלווים אתכם צעד אחר צעד לאורך כל ההליך.",
+              "Every case starts with listening. We take the pressure off you, deal with the creditors, build a clear personal strategy and walk you through every step of the process.",
             )}
           </motion.p>
 
@@ -132,7 +132,7 @@ export default function MasterHero() {
               href="#calculator"
               className="gold-bg rounded-full px-8 py-3.5 text-sm font-bold text-obsidian shadow-[0_0_28px_-6px_rgba(212,175,55,0.6)] transition-all duration-300 hover:brightness-110"
             >
-              {t("בדיקת זכאות אונליין", "Online Eligibility Check")}
+              {t("השאירו פרטים לבדיקה", "Leave Details for Review")}
             </a>
             <a
               href="#contact"

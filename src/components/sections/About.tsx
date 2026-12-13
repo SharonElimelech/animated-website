@@ -5,7 +5,7 @@ import Portrait from "@/components/ui/Portrait";
 import Parallax from "@/components/ui/Parallax";
 import { SITE } from "@/lib/site";
 import { useI18n } from "@/lib/i18n";
-import { Handshake, Gavel, RefreshCw, Building2, Award } from "lucide-react";
+import { Handshake, Gavel, RefreshCw, Building2, Award, Unlock } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 type Service = {
@@ -32,8 +32,16 @@ const SERVICES: Service[] = [
     titleHe: "הליכי הוצאה לפועל",
     titleEn: "Execution Proceedings",
     slug: "hotzaa-lapoal",
-    descHe: "ביטול עיקולים, הסרת הגבלות בנק ויציאה מהארץ ואיחוד תיקים — מענה מיידי ואפקטיבי.",
-    descEn: "Cancelling foreclosures, lifting bank & travel restrictions, consolidating files — an immediate, effective response.",
+    descHe: "טיפול בתיקי הוצאה לפועל: הגבלות, עיכוב יציאה מהארץ ואיחוד תיקים.",
+    descEn: "Handling execution files: restrictions, travel bans and file consolidation.",
+  },
+  {
+    icon: Unlock,
+    titleHe: "ביטול עיקולים",
+    titleEn: "Lifting Liens",
+    slug: "bitul-ikulim",
+    descHe: "בקשה לביטול או לעיכוב עיקול על משכורת או חשבון בנק, והכרה כ\"חייב משלם\".",
+    descEn: "Applications to cancel or delay salary and bank-account liens, and \"paying debtor\" recognition.",
   },
   {
     icon: RefreshCw,
@@ -92,7 +100,7 @@ export default function About({ liveServices = [] }: { liveServices?: string[] }
           {/* Service cards */}
           <StaggerGroup className="mt-12 grid gap-4 sm:grid-cols-2">
             {SERVICES.map((s) => (
-              <StaggerItem key={s.titleEn}>
+              <StaggerItem key={s.titleEn} className={s.slug ? undefined : "sm:col-span-2"}>
                 <ServiceCard service={s} href={s.slug && liveServices.includes(s.slug) ? `/${s.slug}` : undefined} />
               </StaggerItem>
             ))}

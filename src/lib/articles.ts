@@ -15,6 +15,10 @@ export type Article = {
   title: string;
   description: string;
   date: string; // YYYY-MM-DD
+  /** Last content review (YYYY-MM-DD); drives dateModified. */
+  updated?: string;
+  /** Related service page slugs (src/lib/services.ts), linked from the article. */
+  services?: string[];
   draft: boolean;
   blocks: Block[];
   sources: { title: string; url: string }[];
@@ -22,7 +26,6 @@ export type Article = {
 
 const LAW = "חוק חדלות פירעון ושיקום כלכלי, התשע\"ח-2018";
 const LAW_URL = "https://main.knesset.gov.il/apps/legislation/main/laws/2068072";
-const KOLZCHUT = "https://www.kolzchut.org.il/he/";
 
 export const ARTICLES: Article[] = [
   {
@@ -31,6 +34,8 @@ export const ARTICLES: Article[] = [
     description:
       "כמה עולה הליך חדלות פירעון ליחיד: אגרת הפתיחה, פטור מאגרה, המסלול לפי גובה החוב, התשלום החודשי ושכר טרחת עורך דין — מאת עו\"ד הדר אלימלך.",
     date: "2026-11-05",
+    updated: "2026-12-13",
+    services: ["hadlut-piraon"],
     draft: false,
     blocks: [
       {
@@ -77,6 +82,8 @@ export const ARTICLES: Article[] = [
     description:
       "האם הדירה תימכר? מה דין הרכב והמשכורת? הסבר מבוסס סעיפי החוק על הגנת בית המגורים, הנכסים שאינם נכללים בקופת הנשייה וההכנסה השוטפת — מאת עו\"ד הדר אלימלך.",
     date: "2026-11-05",
+    updated: "2026-12-13",
+    services: ["hadlut-piraon", "bitul-ikulim"],
     draft: false,
     blocks: [
       {
@@ -125,7 +132,6 @@ export const ARTICLES: Article[] = [
     ],
     sources: [
       { title: `${LAW} — סעיפים 121, 217, 229 והתוספת השנייה`, url: LAW_URL },
-      { title: "כל זכות — הגנת בית המגורים של חייב", url: `${KOLZCHUT}הגנת_בית_המגורים_של_חייב_בפשיטת_רגל` },
     ],
   },
   {
@@ -134,6 +140,8 @@ export const ARTICLES: Article[] = [
     description:
       "משך הליך חדלות פירעון שלב אחר שלב — צו לפתיחת הליכים, תקופת הביניים, צו לשיקום כלכלי והפטר — מתי אפשר לקצר, מתי ההליך מוארך ואילו חובות אינם נמחקים.",
     date: "2026-11-05",
+    updated: "2026-12-13",
+    services: ["hadlut-piraon"],
     draft: false,
     blocks: [
       {
@@ -185,7 +193,6 @@ export const ARTICLES: Article[] = [
     ],
     sources: [
       { title: `${LAW} — סעיפים 121, 142, 163, 167, 171, 173–175`, url: LAW_URL },
-      { title: "כל זכות — תקופת הביניים בהליכי חדלות פירעון", url: `${KOLZCHUT}תקופת_הביניים_בהליכי_חדלות_פירעון_ושיקום_כלכלי_(פשיטת_רגל)` },
     ],
   },
   {
@@ -194,6 +201,8 @@ export const ARTICLES: Article[] = [
     description:
       "הוטל עיקול על המשכורת או על חשבון הבנק? כך מבקשים ביטול או עיכוב בהוצאה לפועל, מה מעמד \"חייב משלם\", ואיך צו לפתיחת הליכי חדלות פירעון מקפיא את הגבייה — מאת עו\"ד הדר אלימלך.",
     date: "2026-11-05",
+    updated: "2026-12-13",
+    services: ["bitul-ikulim", "hotzaa-lapoal", "hadlut-piraon"],
     draft: false,
     blocks: [
       {
@@ -234,9 +243,9 @@ export const ARTICLES: Article[] = [
     ],
     sources: [
       { title: `${LAW} — סעיף 121`, url: LAW_URL },
-      { title: "כל זכות — מדריך לחייב בהוצאה לפועל שיש עליו עיקולים", url: `${KOLZCHUT}מדריך_לחייב_בהוצאה_לפועל_שיש_עיקולים_עליו_או_על_רכושו` },
-      { title: "כל זכות — שכר עבודה שלא ניתן לעקל", url: `${KOLZCHUT}שכר_עבודה_שלא_ניתן_לעקל_או_לשעבד` },
-      { title: "רשות האכיפה והגבייה — הכרה כחייב משלם", url: "https://www.gov.il/BlobFolder/service/application-for-recognition-of-payable-debts-execution/he/form351.pdf" },
+      { title: "רשות האכיפה והגבייה — עיקול שכר: הסכום המינימלי שאסור לעקל", url: "https://www.gov.il/he/pages/salary-forclosure-maximum" },
+      { title: "רשות האכיפה והגבייה — טופס 214: בקשה לביטול או עיכוב הליכים", url: "https://www.gov.il/he/service/delay_processes" },
+      { title: "רשות האכיפה והגבייה — הכרה כחייב משלם", url: "https://www.gov.il/he/service/application-for-recognition-of-payable-debts-execution" },
     ],
   },
 ];

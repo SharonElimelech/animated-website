@@ -6,6 +6,7 @@ import { getArticle, readingMinutes, visibleArticles } from "@/lib/articles";
 import ContentBlock from "@/components/ui/ContentBlock";
 import { breadcrumbLd, ldHtml } from "@/lib/jsonld";
 import { SITE, telLink, whatsappLink } from "@/lib/site";
+import { getService } from "@/lib/services";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -48,7 +49,7 @@ export default async function ArticlePage({ params }: Props) {
         headline: a.title,
         description: a.description,
         datePublished: a.date,
-        dateModified: a.date,
+        dateModified: a.updated ?? a.date,
         inLanguage: "he",
         image: `${SITE.url}/og.png`,
         mainEntityOfPage: url,
@@ -63,6 +64,7 @@ export default async function ArticlePage({ params }: Props) {
     ],
   };
   const more = visibleArticles().filter((x) => x.slug !== a.slug);
+  const related = (a.services ?? []).map(getService).filter((s) => s !== undefined);
 
   return (
     <MainLayout>
@@ -79,7 +81,8 @@ export default async function ArticlePage({ params }: Props) {
             {a.title}
           </h1>
           <p className="mt-4 text-sm text-muted">
-            עו&quot;ד הדר אלימלך · {new Date(a.date).toLocaleDateString("he-IL")} · {readingMinutes(a)} דקות קריאה
+            עו&quot;ד הדר אלימלך · {new Date(a.date).toLocaleDateString("he-IL")}
+            {a.updated && a.updated !== a.date && <> · עודכן {new Date(a.updated).toLocaleDateString("he-IL")}</>} · {readingMinutes(a)} דקות קריאה
           </p>
 
           <div className="mt-10 space-y-6 text-lg leading-8 text-ink/90">
@@ -103,7 +106,7 @@ export default async function ArticlePage({ params }: Props) {
                 וואטסאפ
               </a>
               <Link href="/#calculator" className="rounded-full px-4 py-3.5 text-sm text-ink/90 underline-offset-4 hover:text-gold hover:underline">
-                בדיקת זכאות אונליין
+                השאירו פרטים לבדיקה
               </Link>
             </div>
           </div>
@@ -124,6 +127,21 @@ export default async function ArticlePage({ params }: Props) {
               ))}
             </ul>
           </div>
+
+          {related.length > 0 && (
+            <div className="mt-12 border-t border-white/10 pt-8">
+              <p className="font-serif text-xl font-bold text-ink">תחומי עיסוק קשורים</p>
+              <ul className="mt-4 space-y-3">
+                {related.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/${s.slug}`} className="text-gold-soft underline-offset-4 hover:underline">
+                      {s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {more.length > 0 && (
             <div className="mt-12 border-t border-white/10 pt-8">

@@ -9,7 +9,7 @@ type Entry = { he: string; en: string; href: string; kw: string };
 
 const ENTRIES: Entry[] = [
   { he: "אודות המשרד", en: "About the firm", href: "#about", kw: "הדר אלימלך about" },
-  { he: "מחשבון חובות", en: "Debt calculator", href: "#calculator", kw: "אבחון בדיקת זכאות calculator debt" },
+  { he: "בדיקה ראשונית", en: "Initial review", href: "#calculator", kw: "אבחון בדיקת זכאות calculator debt" },
   { he: "הסדרי חובות מורכבים", en: "Complex debt settlements", href: "#about", kw: "בנקים נושים settlement" },
   { he: "הליכי הוצאה לפועל", en: "Execution proceedings", href: "#about", kw: "עיקולים הגבלות foreclosure" },
   { he: "חדלות פירעון ושיקום כלכלי", en: "Insolvency & rehabilitation", href: "#about", kw: "הפטר insolvency" },

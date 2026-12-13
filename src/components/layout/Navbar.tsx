@@ -11,7 +11,7 @@ import SiteSearch from "./SiteSearch";
 const LINKS = [
   { he: "בית", en: "Home", href: "/#home" },
   { he: "אודות", en: "About", href: "/#about" },
-  { he: "מחשבון חובות", en: "Calculator", href: "/#calculator" },
+  { he: "בדיקה ראשונית", en: "Initial review", href: "/#calculator" },
   { he: "המסלול", en: "Process", href: "/#process" },
   { he: "צור קשר", en: "Contact", href: "/#contact" },
 ];

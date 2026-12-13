@@ -23,7 +23,6 @@ const CREDITORS: Opt[] = [
 ];
 const FORECLOSURES: Opt[] = [
   { he: "עיקול משכורת / עו״ש", en: "Salary / bank-account garnishment" },
-  { he: "הגבלת רישיון נהיגה", en: "Driver's license restriction" },
   { he: "צו עיכוב יציאה מהארץ", en: "Travel ban (stay-of-exit order)" },
   { he: "אין עיקולים כרגע", en: "No foreclosures currently" },
 ];
@@ -47,7 +46,7 @@ export default function DebtCalculator() {
     t("מהו סך החובות המשוער שלך?", "What is your estimated total debt?"),
     t("מול אילו גופים מתנהלים החובות?", "Who are the creditors?"),
     t("האם ישנם עיקולים או הגבלות פעילים כרגע?", "Any active foreclosures or restrictions?"),
-    t("כמעט סיימנו — לאן לשלוח את האבחון?", "Almost done — where should we send the assessment?"),
+    t("כמעט סיימנו — איך נחזור אליך?", "Almost done — how should we reach you?"),
   ];
 
   const toggle = (value: string, list: string[], setList: (v: string[]) => void) =>
@@ -83,15 +82,15 @@ export default function DebtCalculator() {
       {/* Heading */}
       <div className="mb-12 text-center">
         <span className="text-shadow-lux text-xs font-normal tracking-[0.4em] text-gold/90">
-          {t("אבחון ראשוני · 60 שניות", "Initial assessment · 60 seconds")}
+          {t("השארת פרטים · 60 שניות", "Leave details · 60 seconds")}
         </span>
         <h2 className="mt-6 font-serif text-4xl font-bold text-ink [text-shadow:0_2px_30px_rgba(0,0,0,0.85)] sm:text-5xl">
-          {t("מחשבון חובות", "Debt Calculator")}
+          {t("בדיקה ראשונית", "Initial Review")}
         </h2>
         <p className="text-shadow-lux mx-auto mt-5 max-w-xl text-base font-normal leading-relaxed text-ink/90">
           {t(
-            "כלי אבחון דיסקרטי שיבחן את התאמתך למסלולי הפחתת חובות, ביטול עיקולים ושיקום כלכלי — ללא התחייבות.",
-            "A discreet assessment tool that checks your fit for debt-reduction, foreclosure-cancellation and economic-recovery tracks — with no obligation.",
+            "השאירו כמה פרטים על החובות, ונחזור אליכם כדי לבחון אילו מסלולים משפטיים רלוונטיים למצבכם — בדיסקרטיות וללא התחייבות.",
+            "Leave a few details about your debts and we'll get back to you to review which legal options are relevant to you — discreetly and with no obligation.",
           )}
         </p>
       </div>
@@ -248,7 +247,7 @@ export default function DebtCalculator() {
                   disabled={!canContinue}
                   className="gold-bg inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-bold text-obsidian shadow-[0_0_25px_-6px_rgba(212,175,55,0.6)] transition-all duration-300 enabled:hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {t("קבלת תוצאות האבחון", "Get assessment results")}
+                  {t("שליחת הפרטים", "Send details")}
                 </button>
               )}
             </div>

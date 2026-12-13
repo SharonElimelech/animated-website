@@ -119,7 +119,7 @@ export default async function ServicePage({ params }: Props) {
                 וואטסאפ
               </a>
               <Link href="/#calculator" className="rounded-full px-4 py-3.5 text-sm text-ink/90 underline-offset-4 hover:text-gold hover:underline">
-                בדיקת זכאות אונליין
+                השאירו פרטים לבדיקה
               </Link>
             </div>
           </div>
