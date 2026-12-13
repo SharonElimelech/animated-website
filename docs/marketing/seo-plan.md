@@ -138,7 +138,7 @@
 - [x] כותרת ותיאור דף הבית נכתבו מחדש: מילת מפתח + אשדוד + טלפון. "עו\"ד" (לא "עורך/עורכת") בכותרת — מתאים לחיפוש בשני המינים.
 - [x] `BreadcrumbList` במאמרים.
 - [x] `public/llms.txt` — עובדות מאומתות בלבד. **לעדכן כשעמודי השירות מתפרסמים.**
-- [ ] **החלטה פתוחה:** Cloudflare עדיין חוסם ClaudeBot, GPTBot, Google-Extended, Applebot-Extended (נבדק חי 2026-12-13). הגדרת חשבון Cloudflare → AI Crawl Control / "Block AI bots".
+- [x] **Cloudflare — סורקי AI פתוחים (2026-12-13, באישור שרון):** AI Crawler and Agent access policies → Search/Training/Agents = Allow. 0 מתוך 36 סורקים חסומים; robots.txt נקי (רק `/api/` חסום).
 
 ### אחרי אישור הדר — בוצע 2026-12-13 (הדר אישרה; commit 50be621, deploy d4d1653c)
 1. להפוך `draft: false` ב-`src/lib/services.ts` לכל עמוד מאושר.
