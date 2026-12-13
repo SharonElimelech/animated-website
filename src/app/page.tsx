@@ -7,6 +7,7 @@ import Process from "@/components/sections/Process";
 import Faq from "@/components/sections/Faq";
 import Contact from "@/components/sections/Contact";
 import { FAQ } from "@/lib/faq";
+import { visibleServices } from "@/lib/services";
 
 /* FAQ answers only mount when a question is opened, so crawlers and AI
    assistants never see them in the HTML. This JSON-LD gives them every answer. */
@@ -30,7 +31,7 @@ export default function Home() {
         }}
       />
       <MasterHero />
-      <About />
+      <About liveServices={visibleServices().map((s) => s.slug)} />
       <DebtCalculator />
       <VideoFeature />
       <Process />

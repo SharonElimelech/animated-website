@@ -40,9 +40,9 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const TITLE = "הדר אלימלך - משרד עורכי דין | חדלות פירעון ושיקום כלכלי";
+const TITLE = "עו\"ד חדלות פירעון ומחיקת חובות באשדוד | הדר אלימלך";
 const DESCRIPTION =
-  "אסטרטגיה אישית וממוקדת תוצאות להחזרת השליטה הפיננסית שלך. מנהיגות משפטית בחדלות פירעון, הסדרי חובות מורכבים ופירוק חברות.";
+  "עו\"ד הדר אלימלך, אשדוד: חדלות פירעון וצו הפטר, ביטול עיקולים, הוצאה לפועל והסדרי חובות. ליווי אישי בכל הארץ, ייעוץ ראשון ללא עלות. 052-4925422";
 const SITE_URL = SITE.url;
 
 /* Structured data: tells Google + AI assistants who Hadar is, what she does, where. */

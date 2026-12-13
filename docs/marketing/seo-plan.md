@@ -130,6 +130,21 @@
 8. **Google Search Console:** לאמת דומיין ולשלוח sitemap.
 9. **בדיקה חודשית:** אותן שאלות ב-ChatGPT / Perplexity / Gemini / Google AI Mode ולתעד מי מומלץ.
 
+## סבב 2026-12-13 — מה נעשה בקוד (לא עלה עדיין)
+
+- [x] **4 עמודי שירות** (`src/lib/services.ts`, route `src/app/[service]`): `/hadlut-piraon`, `/bitul-ikulim`, `/hotzaa-lapoal`, `/hesder-hovot`. כל עמוד: H1, תשובה קצרה בראש, שאלות נפוצות גלויות ב-HTML, סכמות `Service` + `FAQPage` + `BreadcrumbList`, קישורים למאמרים ולשירותים אחרים. **כולם `draft: true`** — מוצגים רק ב-`npm run dev` עד שהדר מאשרת. כל טענה משפטית לקוחה מ-[articles-fact-check.md](articles-fact-check.md).
+- [x] כרטיסי השירות בדף הבית מקשרים לעמודים — רק אחרי שעמוד יוצא מטיוטה.
+- [x] sitemap כולל עמודי שירות (רק מאושרים).
+- [x] כותרת ותיאור דף הבית נכתבו מחדש: מילת מפתח + אשדוד + טלפון. "עו\"ד" (לא "עורך/עורכת") בכותרת — מתאים לחיפוש בשני המינים.
+- [x] `BreadcrumbList` במאמרים.
+- [x] `public/llms.txt` — עובדות מאומתות בלבד. **לעדכן כשעמודי השירות מתפרסמים.**
+- [ ] **החלטה פתוחה:** Cloudflare עדיין חוסם ClaudeBot, GPTBot, Google-Extended, Applebot-Extended (נבדק חי 2026-12-13). הגדרת חשבון Cloudflare → AI Crawl Control / "Block AI bots".
+
+### אחרי אישור הדר
+1. להפוך `draft: false` ב-`src/lib/services.ts` לכל עמוד מאושר.
+2. להוסיף את העמודים ל-`public/llms.txt`.
+3. `npm run deploy`, ואז Search Console → שליחת sitemap + בקשת אינדוקס לכל עמוד.
+
 ## תשובות שרון (2026-11-05)
 
 | שאלה | תשובה | השפעה על התוכנית |
