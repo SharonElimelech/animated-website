@@ -32,9 +32,9 @@ export default function MasterHero() {
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
 
   const badges = [
-    { icon: Award, he: "5 שנות ניסיון", en: "5 Years' Experience" },
+    { icon: Award, he: "ליווי אישי", en: "Personal Guidance" },
     { icon: ShieldCheck, he: "דיסקרטיות מלאה", en: "Full Discretion" },
-    { icon: Scale, he: "מאות תיקים", en: "Hundreds of Cases" },
+    { icon: Scale, he: "ייעוץ בכל הארץ", en: "Nationwide Counsel" },
   ];
   return (
     <section id="home" ref={ref} className="relative min-h-screen w-full overflow-x-clip">
@@ -132,7 +132,7 @@ export default function MasterHero() {
               href="#calculator"
               className="gold-bg rounded-full px-8 py-3.5 text-sm font-bold text-obsidian shadow-[0_0_28px_-6px_rgba(212,175,55,0.6)] transition-all duration-300 hover:brightness-110"
             >
-              {t("בדיקת זכאות חינם", "Free Eligibility Check")}
+              {t("בדיקת זכאות אונליין", "Online Eligibility Check")}
             </a>
             <a
               href="#contact"
@@ -153,8 +153,8 @@ export default function MasterHero() {
           {/* Microcopy */}
           <motion.p variants={item} className="text-shadow-lux mt-5 text-sm font-normal text-muted">
             {t(
-              "ייעוץ ראשוני ללא עלות · ללא התחייבות · בדיסקרטיות מלאה",
-              "Free initial consultation · No obligation · Fully confidential",
+              "ללא התחייבות · בדיסקרטיות מלאה · ליווי בכל הארץ",
+              "No obligation · Fully confidential · Nationwide",
             )}
           </motion.p>
         </div>

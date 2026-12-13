@@ -1,6 +1,6 @@
-# הדר אלימלך — משרד עורכי דין ונוטריון (Hadar Elimelech Law Office)
+# הדר אלימלך — משרד עורכי דין (Hadar Elimelech Law Office)
 
-> משרד עורכי דין בוטיק באשדוד, בניהול עו"ד הדר אלימלך, העוסק בחדלות פירעון ליחידים, מחיקת חובות וצו הפטר, ביטול עיקולים, הוצאה לפועל והסדרי חובות מול בנקים ונושים. ייעוץ ראשוני ללא עלות. מלווה לקוחות מכל הארץ.
+> משרד עורכי דין בוטיק באשדוד, בניהול עו"ד הדר אלימלך, העוסק בחדלות פירעון ליחידים, מחיקת חובות וצו הפטר, ביטול עיקולים, הוצאה לפועל והסדרי חובות מול בנקים ונושים. פגישה ראשונה ללא התחייבות. מלווה לקוחות מכל הארץ.
 
 ## תחומי עיסוק
 - חדלות פירעון ושיקום כלכלי ליחידים, עד צו הפטר
@@ -16,6 +16,10 @@
 
 ## עמודים מרכזיים
 - דף הבית: https://hadar-elimelech-law.co.il/
+- חדלות פירעון ליחיד: https://hadar-elimelech-law.co.il/hadlut-piraon
+- ביטול עיקולים: https://hadar-elimelech-law.co.il/bitul-ikulim
+- הוצאה לפועל: https://hadar-elimelech-law.co.il/hotzaa-lapoal
+- הסדרי חובות: https://hadar-elimelech-law.co.il/hesder-hovot
 - מאמרים ומדריכים: https://hadar-elimelech-law.co.il/articles
 - כמה עולה הליך חדלות פירעון: https://hadar-elimelech-law.co.il/articles/insolvency-cost
 - מה קורה לדירה, לרכב ולמשכורת בחדלות פירעון: https://hadar-elimelech-law.co.il/articles/home-car-salary-in-insolvency

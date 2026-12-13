@@ -330,12 +330,12 @@ function SuccessState() {
         <Check className="h-8 w-8 text-gold" strokeWidth={2.5} />
       </span>
       <h3 className="mt-7 font-serif text-2xl font-bold text-ink sm:text-3xl">
-        {t("אסטרטגיית השיקום שלך מוכנה", "Your recovery strategy is ready")}
+        {t("הפרטים התקבלו", "Your details were received")}
       </h3>
       <p className="text-shadow-lux mx-auto mt-4 max-w-md text-base font-normal leading-relaxed text-ink/85">
         {t(
-          "נמצאה התאמה ראשונית גבוהה להפחתת חובות ומחיקת עיקולים. נציג מהמשרד יחזור אליך בהקדם עם הפירוט המלא.",
-          "A high preliminary match was found for reducing debts and cancelling foreclosures. A representative will contact you shortly with the full details.",
+          "נציג מהמשרד יחזור אליך בהקדם כדי לבחון את המצב שלך ולהסביר אילו אפשרויות משפטיות עומדות בפניך.",
+          "A representative from the office will contact you shortly to review your situation and explain the legal options available to you.",
         )}
       </p>
     </motion.div>

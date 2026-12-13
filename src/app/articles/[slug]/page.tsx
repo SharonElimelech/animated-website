@@ -91,7 +91,7 @@ export default async function ArticlePage({ params }: Props) {
           {/* CTA */}
           <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <p className="font-serif text-xl font-bold text-ink">רוצים לבדוק מה נכון במקרה שלכם?</p>
-            <p className="mt-2 text-ink/80">פגישת ייעוץ ראשונה ללא עלות וללא התחייבות, בדיסקרטיות מלאה.</p>
+            <p className="mt-2 text-ink/80">פגישת ייעוץ ראשונה ללא התחייבות, בדיסקרטיות מלאה.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={telLink} dir="ltr" className="gold-bg rounded-full px-7 py-3.5 text-sm font-bold text-obsidian">
                 {SITE.phone}
@@ -103,7 +103,7 @@ export default async function ArticlePage({ params }: Props) {
                 וואטסאפ
               </a>
               <Link href="/#calculator" className="rounded-full px-4 py-3.5 text-sm text-ink/90 underline-offset-4 hover:text-gold hover:underline">
-                בדיקת זכאות חינם
+                בדיקת זכאות אונליין
               </Link>
             </div>
           </div>
