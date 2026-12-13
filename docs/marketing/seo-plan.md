@@ -31,7 +31,7 @@
 
 - [x] `sitemap.xml` + `robots.txt` (Next.js `app/sitemap.ts`, `app/robots.ts`)
 - [x] JSON-LD: `LegalService` + `Person` + `FAQPage`
-- [ ] חיבור Google Search Console + שליחת sitemap
+- [x] Google Search Console מחובר (נכס דומיין, אומת דרך DNS). sitemap נשלח מחדש + בקשת אינדוקס ל-4 עמודי השירות (2026-12-13)
 - [x] ~~routes ב-wrangler.jsonc~~ — כבר הוסרו בקומיט קודם; במקומם תוקן `SITE_URL` בקוד (הצביע על דומיין לא קיים)
 - [x] אינסטגרם + טיקטוק אמיתיים (פייסבוק עדיין חסר)
 - [ ] בדיקת מהירות ב-PageSpeed (מובייל) אחרי העלאה
