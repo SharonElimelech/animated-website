@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useI18n, type Lang } from "@/lib/i18n";
@@ -63,7 +64,7 @@ export default function Navbar({ showArticles = false }: { showArticles?: boolea
         }`}
       >
         {/* Brand — start side (right in RTL, left in LTR) */}
-        <a href="/#home" aria-label={t("הדר אלימלך — דף הבית", "Hadar Elimelech — Home")} className="group flex items-center">
+        <Link href="/#home" aria-label={t("הדר אלימלך — דף הבית", "Hadar Elimelech — Home")} className="group flex items-center">
           <Image
             src="/logo-float.png"
             alt={t("הדר אלימלך — משרד עורכי דין", "Hadar Elimelech — Law Office")}
@@ -72,7 +73,7 @@ export default function Navbar({ showArticles = false }: { showArticles?: boolea
             priority
             className="h-11 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03] sm:h-12"
           />
-        </a>
+        </Link>
 
         {/* Centered links */}
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 lg:flex">
