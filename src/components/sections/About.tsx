@@ -14,6 +14,8 @@ type Service = {
   titleEn: string;
   descHe: string;
   descEn: string;
+  /** Service page slug (src/lib/services.ts); linked only once that page is live. */
+  slug?: string;
 };
 
 const SERVICES: Service[] = [
@@ -21,6 +23,7 @@ const SERVICES: Service[] = [
     icon: Handshake,
     titleHe: "הסדרי חובות מורכבים",
     titleEn: "Complex Debt Settlements",
+    slug: "hesder-hovot",
     descHe: "מו״מ מול בנקים, נושים פרטיים וספקים — לצמצום והסדרת חובות מחוץ לכותלי בית המשפט.",
     descEn: "Negotiation with banks, private creditors and suppliers — reducing and settling debts outside the courtroom.",
   },
@@ -28,6 +31,7 @@ const SERVICES: Service[] = [
     icon: Gavel,
     titleHe: "הליכי הוצאה לפועל",
     titleEn: "Execution Proceedings",
+    slug: "hotzaa-lapoal",
     descHe: "ביטול עיקולים, הסרת הגבלות בנק ויציאה מהארץ ואיחוד תיקים — מענה מיידי ואפקטיבי.",
     descEn: "Cancelling foreclosures, lifting bank & travel restrictions, consolidating files — an immediate, effective response.",
   },
@@ -35,6 +39,7 @@ const SERVICES: Service[] = [
     icon: RefreshCw,
     titleHe: "חדלות פירעון ושיקום כלכלי",
     titleEn: "Insolvency & Economic Recovery",
+    slug: "hadlut-piraon",
     descHe: "ליווי יחידים בהליך החדש עד הפטר חלוט, מחיקת חובות ופתיחת דף חדש.",
     descEn: "Guiding individuals through the new process to a full discharge, debt erasure and a fresh start.",
   },
@@ -47,7 +52,8 @@ const SERVICES: Service[] = [
   },
 ];
 
-export default function About() {
+/** liveServices: slugs of published service pages, passed from the server so drafts stay unlinked. */
+export default function About({ liveServices = [] }: { liveServices?: string[] }) {
   const { t } = useI18n();
   return (
     <section
@@ -87,7 +93,7 @@ export default function About() {
           <StaggerGroup className="mt-12 grid gap-4 sm:grid-cols-2">
             {SERVICES.map((s) => (
               <StaggerItem key={s.titleEn}>
-                <ServiceCard service={s} />
+                <ServiceCard service={s} href={s.slug && liveServices.includes(s.slug) ? `/${s.slug}` : undefined} />
               </StaggerItem>
             ))}
           </StaggerGroup>
@@ -138,7 +144,7 @@ export default function About() {
   );
 }
 
-function ServiceCard({ service }: { service: Service }) {
+function ServiceCard({ service, href }: { service: Service; href?: string }) {
   const { t } = useI18n();
   const Icon = service.icon;
   return (
@@ -149,11 +155,21 @@ function ServiceCard({ service }: { service: Service }) {
         strokeWidth={1.4}
       />
       <h3 className="relative mt-6 text-lg font-bold text-ink">
-        {t(service.titleHe, service.titleEn)}
+        {href ? (
+          // Stretched link: the whole card is clickable, the heading is the link text.
+          <a href={href} className="after:absolute after:inset-0 hover:text-gold-soft">
+            {t(service.titleHe, service.titleEn)}
+          </a>
+        ) : (
+          t(service.titleHe, service.titleEn)
+        )}
       </h3>
       <p className="relative mt-2 text-sm font-normal text-muted">
         {t(service.descHe, service.descEn)}
       </p>
+      {href && (
+        <span className="relative mt-4 inline-block text-sm text-gold">{t("למידע מלא ←", "Learn more ←")}</span>
+      )}
     </article>
   );
 }

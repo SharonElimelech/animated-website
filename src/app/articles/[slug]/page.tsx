@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import MainLayout from "@/components/layout/MainLayout";
-import { getArticle, readingMinutes, visibleArticles, type Block } from "@/lib/articles";
+import { getArticle, readingMinutes, visibleArticles } from "@/lib/articles";
+import ContentBlock from "@/components/ui/ContentBlock";
+import { breadcrumbLd, ldHtml } from "@/lib/jsonld";
 import { SITE, telLink, whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -32,26 +35,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function BlockView({ b }: { b: Block }) {
-  if ("tldr" in b)
-    return (
-      <p className="rounded-2xl border border-gold/30 bg-gold/[0.07] p-5 text-base leading-7 text-ink sm:p-6">
-        {b.tldr}
-      </p>
-    );
-  if ("h2" in b)
-    return <h2 className="pt-6 font-serif text-2xl font-bold text-gold-soft sm:text-3xl">{b.h2}</h2>;
-  if ("ul" in b)
-    return (
-      <ul className="list-disc space-y-2 ps-6 marker:text-gold">
-        {b.ul.map((li) => (
-          <li key={li}>{li}</li>
-        ))}
-      </ul>
-    );
-  return <p>{b.p}</p>;
-}
-
 export default async function ArticlePage({ params }: Props) {
   const a = getArticle((await params).slug);
   if (!a) notFound();
@@ -59,31 +42,37 @@ export default async function ArticlePage({ params }: Props) {
   const url = `${SITE.url}/articles/${a.slug}`;
   const ld = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: a.title,
-    description: a.description,
-    datePublished: a.date,
-    dateModified: a.date,
-    inLanguage: "he",
-    image: `${SITE.url}/og.png`,
-    mainEntityOfPage: url,
-    author: { "@id": `${SITE.url}/#hadar` },
-    publisher: { "@id": `${SITE.url}/#office` },
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: a.title,
+        description: a.description,
+        datePublished: a.date,
+        dateModified: a.date,
+        inLanguage: "he",
+        image: `${SITE.url}/og.png`,
+        mainEntityOfPage: url,
+        author: { "@id": `${SITE.url}/#hadar` },
+        publisher: { "@id": `${SITE.url}/#office` },
+      },
+      breadcrumbLd([
+        ["דף הבית", SITE.url],
+        ["מאמרים", `${SITE.url}/articles`],
+        [a.title, url],
+      ]),
+    ],
   };
   const more = visibleArticles().filter((x) => x.slug !== a.slug);
 
   return (
     <MainLayout>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldHtml(ld) }} />
       <article className="mx-auto max-w-3xl px-4 pb-24 pt-28 sm:px-6 lg:pt-36">
         <div className="glass-dark rounded-[2rem] p-6 sm:p-12">
           <nav aria-label="פירורי לחם" className="text-sm text-muted">
-            <a href="/" className="hover:text-gold">דף הבית</a>
+            <Link href="/" className="hover:text-gold">דף הבית</Link>
             <span className="mx-2">/</span>
-            <a href="/articles" className="hover:text-gold">מאמרים</a>
+            <Link href="/articles" className="hover:text-gold">מאמרים</Link>
           </nav>
 
           <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-ink sm:text-5xl">
@@ -95,7 +84,7 @@ export default async function ArticlePage({ params }: Props) {
 
           <div className="mt-10 space-y-6 text-lg leading-8 text-ink/90">
             {a.blocks.map((b, i) => (
-              <BlockView key={i} b={b} />
+              <ContentBlock key={i} b={b} />
             ))}
           </div>
 
@@ -113,9 +102,9 @@ export default async function ArticlePage({ params }: Props) {
               >
                 וואטסאפ
               </a>
-              <a href="/#calculator" className="rounded-full px-4 py-3.5 text-sm text-ink/90 underline-offset-4 hover:text-gold hover:underline">
+              <Link href="/#calculator" className="rounded-full px-4 py-3.5 text-sm text-ink/90 underline-offset-4 hover:text-gold hover:underline">
                 בדיקת זכאות חינם
-              </a>
+              </Link>
             </div>
           </div>
 
