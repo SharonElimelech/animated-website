@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SITE, whatsappLink } from "@/lib/site";
 import { useI18n } from "@/lib/i18n";
 
@@ -100,12 +101,12 @@ export default function Footer({ showArticles = false }: { showArticles?: boolea
             )}
           </p>
           <div className="flex gap-6">
-            <a href="#" className="transition-colors hover:text-gold">
+            <Link href="/privacy" className="transition-colors hover:text-gold">
               {t("מדיניות פרטיות", "Privacy Policy")}
-            </a>
-            <a href="#" className="transition-colors hover:text-gold">
+            </Link>
+            <Link href="/accessibility" className="transition-colors hover:text-gold">
               {t("הצהרת נגישות", "Accessibility")}
-            </a>
+            </Link>
           </div>
         </div>
       </div>

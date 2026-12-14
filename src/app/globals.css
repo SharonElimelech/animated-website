@@ -239,3 +239,9 @@
     scroll-behavior: auto;
   }
 }
+
+/* Visible keyboard focus everywhere (accessibility statement relies on it). */
+:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}

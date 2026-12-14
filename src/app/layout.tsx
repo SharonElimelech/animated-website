@@ -77,7 +77,7 @@ const JSON_LD = {
         "שיקום כלכלי",
       ],
       founder: { "@id": `${SITE_URL}/#hadar` },
-      sameAs: Object.values(SITE.social).filter((u) => u !== "#"),
+      sameAs: Object.values(SITE.social),
     },
     {
       "@type": "Person",

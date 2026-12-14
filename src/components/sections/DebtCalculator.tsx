@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Loader2, ShieldCheck } from "lucide-react";
@@ -199,10 +200,15 @@ export default function DebtCalculator() {
                     />
                     <p className="flex items-center justify-end gap-1.5 text-xs font-normal text-muted">
                       <ShieldCheck className="h-3.5 w-3.5 text-gold/80" />
-                      {t(
-                        "הפרטים נשמרים בדיסקרטיות מלאה תחת חיסיון עו״ד–לקוח",
-                        "Your details are kept fully confidential under attorney-client privilege",
-                      )}
+                      <span>
+                        {t(
+                          "הפרטים נשלחים למשרד בלבד ומשמשים לחזרה אליכם. מסירתם אינה חובה.",
+                          "Your details go only to the office and are used to contact you. Providing them is optional.",
+                        )}{" "}
+                        <Link href="/privacy" className="underline underline-offset-2 hover:text-gold">
+                          {t("מדיניות פרטיות", "Privacy policy")}
+                        </Link>
+                      </span>
                     </p>
                   </div>
                 )}

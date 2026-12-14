@@ -13,13 +13,19 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const showArticles = visibleArticles().length > 0;
   return (
     <div className="relative flex min-h-screen flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-obsidian"
+      >
+        דלג לתוכן הראשי
+      </a>
       {/* Persistent fixed video behind everything */}
       <ScrubBackground />
 
       <LanguageProvider>
         <ScrollProgress />
         <Navbar showArticles={showArticles} />
-        <main className="relative z-10 flex-1">{children}</main>
+        <main id="main" tabIndex={-1} className="relative z-10 flex-1 outline-none">{children}</main>
         <Footer showArticles={showArticles} />
         <WhatsappButton />
       </LanguageProvider>
