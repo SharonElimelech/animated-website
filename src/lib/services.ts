@@ -180,7 +180,7 @@ export const SERVICES: ServicePage[] = [
         a: "כשהחובות גדולים מיכולת ההחזר ויש תיקים ונושים רבים. עם הצו לפתיחת הליכים ההליכים מוקפאים וההגבלות בטלות, וכל הנושים מרוכזים בהליך אחד.",
       },
     ],
-    related: ["stop-salary-bank-lien", "insolvency-cost"],
+    related: ["stop-salary-bank-lien", "insolvency-cost", "ichud-tikim"],
   },
   {
     slug: "hesder-hovot",
